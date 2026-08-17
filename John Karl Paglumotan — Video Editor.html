@@ -1,0 +1,3487 @@
+<!DOCTYPE html>
+<!-- saved from url=(0026)https://030605.oneapp.dev/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>John Karl Paglumotan — Video Editor</title>
+
+<meta name="description" content="John Karl Paglumotan — Video Editor specializing in cinematic editing, color grading, motion graphics and engaging content.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+
+<link href="./John Karl Paglumotan — Video Editor_files/css2" rel="stylesheet">
+
+<style>
+
+/* =========================================================
+   RESET
+========================================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Inter,sans-serif;
+    background:#050507;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+button{
+    font-family:inherit;
+}
+
+::selection{
+    background:#8b5cf6;
+    color:white;
+}
+
+
+/* =========================================================
+   VARIABLES
+========================================================= */
+
+:root{
+
+    --bg:#050507;
+    --bg2:#09090d;
+
+    --white:#fff;
+    --muted:#92929f;
+
+    --purple:#8b5cf6;
+    --purple2:#a78bfa;
+
+    --cyan:#22d3ee;
+    --blue:#2563eb;
+    --pink:#ec4899;
+
+    --border:rgba(255,255,255,.10);
+
+    --glass:rgba(255,255,255,.045);
+
+    --gradient:
+        linear-gradient(
+            120deg,
+            #8b5cf6,
+            #2563eb,
+            #22d3ee
+        );
+}
+
+
+/* =========================================================
+   BACKGROUND
+========================================================= */
+
+body::before{
+
+    content:"";
+
+    position:fixed;
+    inset:0;
+
+    z-index:-5;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(139,92,246,.15),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 85% 70%,
+            rgba(34,211,238,.10),
+            transparent 30%
+        );
+
+    pointer-events:none;
+}
+
+
+.grid-background{
+
+    position:fixed;
+    inset:0;
+
+    z-index:-4;
+
+    opacity:.25;
+
+    background-image:
+        linear-gradient(
+            rgba(255,255,255,.035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,.035) 1px,
+            transparent 1px
+        );
+
+    background-size:70px 70px;
+
+    mask-image:
+        linear-gradient(
+            to bottom,
+            black,
+            transparent 85%
+        );
+}
+
+
+/* =========================================================
+   NOISE
+========================================================= */
+
+.noise{
+
+    position:fixed;
+    inset:0;
+
+    z-index:9999;
+
+    pointer-events:none;
+
+    opacity:.035;
+
+    background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+
+/* =========================================================
+   CUSTOM CURSOR
+========================================================= */
+
+.cursor-dot{
+
+    width:8px;
+    height:8px;
+
+    position:fixed;
+
+    background:#fff;
+
+    border-radius:50%;
+
+    pointer-events:none;
+
+    z-index:10000;
+
+    transform:translate(-50%,-50%);
+}
+
+.cursor-ring{
+
+    width:38px;
+    height:38px;
+
+    position:fixed;
+
+    border:1px solid rgba(167,139,250,.7);
+
+    border-radius:50%;
+
+    pointer-events:none;
+
+    z-index:9999;
+
+    transform:translate(-50%,-50%);
+
+    transition:
+        width .25s,
+        height .25s,
+        background .25s;
+}
+
+
+/* =========================================================
+   LOADER
+========================================================= */
+
+.loader{
+
+    position:fixed;
+    inset:0;
+
+    z-index:10001;
+
+    background:#050507;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    transition:
+        opacity .8s,
+        visibility .8s;
+}
+
+.loader.hide{
+
+    opacity:0;
+    visibility:hidden;
+}
+
+.loader-inner{
+    text-align:center;
+}
+
+.loader-logo{
+
+    font-family:"Space Grotesk";
+
+    font-size:48px;
+
+    font-weight:800;
+
+    letter-spacing:-3px;
+
+    background:var(--gradient);
+
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.loader-line{
+
+    width:180px;
+    height:2px;
+
+    background:#222;
+
+    margin:20px auto;
+
+    overflow:hidden;
+}
+
+.loader-line::after{
+
+    content:"";
+
+    display:block;
+
+    width:50%;
+
+    height:100%;
+
+    background:var(--gradient);
+
+    animation:loader 1.3s infinite;
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar{
+
+    position:fixed;
+
+    top:18px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:min(1150px,92%);
+
+    z-index:1000;
+
+    padding:13px 15px 13px 22px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    background:rgba(10,10,14,.72);
+
+    border:1px solid var(--border);
+
+    border-radius:18px;
+
+    backdrop-filter:blur(25px);
+
+    box-shadow:
+        0 20px 80px rgba(0,0,0,.25);
+}
+
+.logo{
+
+    font-family:"Space Grotesk";
+
+    font-size:20px;
+
+    font-weight:800;
+
+    letter-spacing:-1px;
+}
+
+.logo span{
+
+    color:var(--purple2);
+}
+
+.nav-links{
+
+    display:flex;
+
+    gap:30px;
+
+    list-style:none;
+}
+
+.nav-links a{
+
+    color:#888;
+
+    font-size:13px;
+
+    transition:.3s;
+
+    position:relative;
+}
+
+.nav-links a::after{
+
+    content:"";
+
+    position:absolute;
+
+    bottom:-7px;
+    left:0;
+
+    width:0;
+    height:1px;
+
+    background:var(--purple2);
+
+    transition:.3s;
+}
+
+.nav-links a:hover{
+
+    color:#fff;
+}
+
+.nav-links a:hover::after{
+
+    width:100%;
+}
+
+.nav-cta{
+
+    padding:10px 17px;
+
+    border-radius:11px;
+
+    background:#fff;
+
+    color:#050507;
+
+    font-size:12px;
+
+    font-weight:800;
+
+    transition:.3s;
+}
+
+.nav-cta:hover{
+
+    transform:translateY(-2px);
+
+    background:#a78bfa;
+
+    color:white;
+}
+
+.menu{
+
+    display:none;
+
+    border:0;
+
+    background:none;
+
+    color:white;
+
+    font-size:23px;
+
+    cursor:pointer;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero{
+
+    min-height:100vh;
+
+    display:flex;
+    align-items:center;
+
+    padding:
+        170px
+        7%
+        100px;
+
+    position:relative;
+}
+
+.hero-container{
+
+    width:min(1250px,100%);
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:
+        1.05fr
+        .95fr;
+
+    gap:80px;
+
+    align-items:center;
+}
+
+.availability{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:9px;
+
+    padding:8px 13px;
+
+    border:1px solid rgba(139,92,246,.25);
+
+    background:rgba(139,92,246,.08);
+
+    border-radius:100px;
+
+    color:#c4b5fd;
+
+    font-size:11px;
+
+    font-weight:600;
+
+    letter-spacing:.5px;
+
+    margin-bottom:25px;
+
+    animation:float 4s ease-in-out infinite;
+}
+
+.availability-dot{
+
+    width:7px;
+    height:7px;
+
+    background:#22c55e;
+
+    border-radius:50%;
+
+    box-shadow:
+        0 0 0 5px rgba(34,197,94,.1),
+        0 0 20px #22c55e;
+}
+
+.hero h1{
+
+    font-family:"Space Grotesk";
+
+    font-size:
+        clamp(52px,7vw,94px);
+
+    line-height:.92;
+
+    letter-spacing:-6px;
+
+    max-width:850px;
+
+    margin-bottom:28px;
+}
+
+.gradient-text{
+
+    background:
+        linear-gradient(
+            90deg,
+            #fff,
+            #a78bfa,
+            #22d3ee,
+            #fff
+        );
+
+    background-size:300%;
+
+    -webkit-background-clip:text;
+
+    color:transparent;
+
+    animation:
+        gradient 6s linear infinite;
+}
+
+.hero-description{
+
+    color:#92929f;
+
+    max-width:620px;
+
+    line-height:1.8;
+
+    font-size:16px;
+}
+
+.hero-actions{
+
+    display:flex;
+
+    gap:12px;
+
+    margin-top:35px;
+
+    flex-wrap:wrap;
+}
+
+.button{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:10px;
+
+    padding:15px 22px;
+
+    border-radius:13px;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    transition:.35s;
+
+    border:1px solid transparent;
+}
+
+.button-primary{
+
+    background:var(--gradient);
+
+    background-size:200%;
+
+    box-shadow:
+        0 10px 50px rgba(139,92,246,.2);
+}
+
+.button-primary:hover{
+
+    transform:
+        translateY(-4px)
+        scale(1.02);
+
+    background-position:100%;
+
+    box-shadow:
+        0 20px 70px rgba(139,92,246,.35);
+}
+
+.button-outline{
+
+    border-color:var(--border);
+
+    background:rgba(255,255,255,.025);
+}
+
+.button-outline:hover{
+
+    background:rgba(255,255,255,.08);
+
+    transform:translateY(-4px);
+}
+
+
+/* =========================================================
+   HERO VISUAL
+========================================================= */
+
+.hero-visual{
+
+    position:relative;
+
+    height:590px;
+}
+
+.video-window{
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:30px;
+
+    overflow:hidden;
+
+    border:1px solid rgba(255,255,255,.14);
+
+    background:#101016;
+
+    box-shadow:
+        0 40px 120px rgba(0,0,0,.5),
+        0 0 100px rgba(139,92,246,.1);
+
+    transform:
+        perspective(1200px)
+        rotateY(-5deg)
+        rotateX(2deg);
+
+    transition:.6s;
+}
+
+.video-window:hover{
+
+    transform:
+        perspective(1200px)
+        rotateY(0)
+        rotateX(0)
+        translateY(-8px);
+}
+
+.video-window video{
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    opacity:.7;
+
+    filter:saturate(.8);
+}
+
+.video-window::after{
+
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(0,0,0,.05),
+            rgba(0,0,0,.85)
+        );
+}
+
+.video-top{
+
+    position:absolute;
+
+    top:0;
+    left:0;
+    right:0;
+
+    z-index:5;
+
+    padding:18px 20px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    font-size:10px;
+
+    color:#aaa;
+}
+
+.video-status{
+
+    display:flex;
+
+    gap:7px;
+
+    align-items:center;
+}
+
+.video-status span{
+
+    width:6px;
+    height:6px;
+
+    background:#22c55e;
+
+    border-radius:50%;
+}
+
+.video-center{
+
+    position:absolute;
+
+    z-index:6;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    width:76px;
+    height:76px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    background:rgba(255,255,255,.12);
+
+    border:1px solid rgba(255,255,255,.25);
+
+    backdrop-filter:blur(20px);
+
+    font-size:21px;
+
+    cursor:pointer;
+
+    transition:.35s;
+}
+
+.video-center:hover{
+
+    background:#8b5cf6;
+
+    transform:
+        translate(-50%,-50%)
+        scale(1.12);
+}
+
+.video-bottom{
+
+    position:absolute;
+
+    z-index:6;
+
+    bottom:28px;
+    left:28px;
+    right:28px;
+}
+
+.video-bottom small{
+
+    color:#a78bfa;
+
+    font-size:10px;
+
+    letter-spacing:2px;
+}
+
+.video-bottom h3{
+
+    margin-top:7px;
+
+    font-family:"Space Grotesk";
+
+    font-size:25px;
+}
+
+.floating-card{
+
+    position:absolute;
+
+    z-index:10;
+
+    padding:16px 18px;
+
+    border:1px solid var(--border);
+
+    background:rgba(12,12,18,.8);
+
+    backdrop-filter:blur(20px);
+
+    border-radius:15px;
+
+    box-shadow:0 20px 50px rgba(0,0,0,.4);
+}
+
+.floating-card.one{
+
+    left:-45px;
+    top:90px;
+
+    animation:float 5s infinite;
+}
+
+.floating-card.two{
+
+    right:-35px;
+    bottom:90px;
+
+    animation:float 5s 1s infinite;
+}
+
+.floating-label{
+
+    font-size:9px;
+
+    color:#777;
+
+    text-transform:uppercase;
+
+    letter-spacing:1px;
+}
+
+.floating-value{
+
+    margin-top:5px;
+
+    font-weight:800;
+
+    font-size:16px;
+}
+
+
+/* =========================================================
+   MARQUEE
+========================================================= */
+
+.marquee{
+
+    border-top:1px solid var(--border);
+
+    border-bottom:1px solid var(--border);
+
+    overflow:hidden;
+
+    background:rgba(255,255,255,.015);
+
+    padding:21px 0;
+}
+
+.marquee-track{
+
+    display:flex;
+
+    width:max-content;
+
+    animation:marquee 25s linear infinite;
+}
+
+.marquee-item{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:30px;
+
+    padding:0 35px;
+
+    font-family:"Space Grotesk";
+
+    font-weight:700;
+
+    font-size:14px;
+
+    color:#555;
+
+    white-space:nowrap;
+}
+
+.marquee-item b{
+
+    color:#8b5cf6;
+
+    font-size:20px;
+}
+
+
+/* =========================================================
+   SECTIONS
+========================================================= */
+
+section{
+
+    padding:130px 7%;
+
+    position:relative;
+}
+
+.container{
+
+    width:min(1200px,100%);
+
+    margin:auto;
+}
+
+.section-header{
+
+    max-width:750px;
+
+    margin-bottom:65px;
+}
+
+.eyebrow{
+
+    color:#a78bfa;
+
+    text-transform:uppercase;
+
+    letter-spacing:3px;
+
+    font-size:10px;
+
+    font-weight:800;
+
+    margin-bottom:17px;
+}
+
+.section-header h2{
+
+    font-family:"Space Grotesk";
+
+    font-size:
+        clamp(38px,5vw,65px);
+
+    line-height:1;
+
+    letter-spacing:-4px;
+}
+
+.section-header p{
+
+    margin-top:20px;
+
+    color:#777;
+
+    line-height:1.8;
+
+    font-size:14px;
+
+    max-width:650px;
+}
+
+
+/* =========================================================
+   ABOUT
+========================================================= */
+
+.about-grid{
+
+    display:grid;
+
+    grid-template-columns:.8fr 1.2fr;
+
+    gap:90px;
+
+    align-items:center;
+}
+
+.about-visual{
+
+    height:520px;
+
+    position:relative;
+
+    border-radius:30px;
+
+    overflow:hidden;
+
+    border:1px solid var(--border);
+
+    background:
+        radial-gradient(
+            circle at 30% 30%,
+            #7c3aed,
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 70% 70%,
+            #0891b2,
+            transparent 30%
+        ),
+        #0b0b10;
+}
+
+.about-visual::before{
+
+    content:"JK";
+
+    position:absolute;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    font-family:"Space Grotesk";
+
+    font-size:190px;
+
+    font-weight:900;
+
+    letter-spacing:-20px;
+
+    color:rgba(255,255,255,.035);
+}
+
+.about-orbit{
+
+    position:absolute;
+
+    width:300px;
+    height:300px;
+
+    border:1px solid rgba(255,255,255,.15);
+
+    border-radius:50%;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    animation:spin 15s linear infinite;
+}
+
+.about-orbit::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:10px;
+    height:10px;
+
+    background:#22d3ee;
+
+    border-radius:50%;
+
+    top:10px;
+    left:50%;
+
+    box-shadow:0 0 30px #22d3ee;
+}
+
+.about-content h3{
+
+    font-family:"Space Grotesk";
+
+    font-size:32px;
+
+    margin-bottom:20px;
+}
+
+.about-content p{
+
+    color:#888;
+
+    line-height:1.9;
+
+    font-size:14px;
+
+    margin-bottom:18px;
+}
+
+.about-list{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:10px 20px;
+
+    margin:30px 0;
+}
+
+.about-list div{
+
+    color:#aaa;
+
+    font-size:12px;
+}
+
+.about-list span{
+
+    color:#8b5cf6;
+
+    margin-right:7px;
+}
+
+
+/* =========================================================
+   SERVICES
+========================================================= */
+
+.services{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:18px;
+}
+
+.service{
+
+    padding:32px;
+
+    min-height:260px;
+
+    border:1px solid var(--border);
+
+    border-radius:22px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.05),
+            rgba(255,255,255,.015)
+        );
+
+    position:relative;
+
+    overflow:hidden;
+
+    transition:
+        transform .5s,
+        border .5s,
+        background .5s;
+}
+
+.service::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:180px;
+    height:180px;
+
+    top:-100px;
+    right:-100px;
+
+    border-radius:50%;
+
+    background:#8b5cf6;
+
+    filter:blur(70px);
+
+    opacity:0;
+
+    transition:.5s;
+}
+
+.service:hover{
+
+    transform:
+        translateY(-10px);
+
+    border-color:
+        rgba(139,92,246,.35);
+
+    background:
+        rgba(139,92,246,.05);
+}
+
+.service:hover::before{
+
+    opacity:.25;
+}
+
+.service-number{
+
+    position:absolute;
+
+    top:25px;
+    right:25px;
+
+    font-size:10px;
+
+    color:#444;
+
+    font-weight:800;
+}
+
+.service-icon{
+
+    font-size:30px;
+
+    margin-bottom:25px;
+}
+
+.service h3{
+
+    font-family:"Space Grotesk";
+
+    font-size:20px;
+
+    margin-bottom:12px;
+}
+
+.service p{
+
+    color:#777;
+
+    font-size:13px;
+
+    line-height:1.8;
+}
+
+
+/* =========================================================
+   EDITING SHOWCASE
+========================================================= */
+
+.showcase{
+
+    display:grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap:20px;
+}
+
+.showcase-card{
+
+    border:1px solid var(--border);
+
+    border-radius:25px;
+
+    background:var(--glass);
+
+    padding:35px;
+
+    overflow:hidden;
+}
+
+.showcase-card h3{
+
+    font-family:"Space Grotesk";
+
+    font-size:22px;
+}
+
+.showcase-card p{
+
+    color:#777;
+
+    font-size:13px;
+
+    line-height:1.7;
+
+    margin-top:10px;
+}
+
+
+/* TIMELINE */
+
+.timeline{
+
+    margin-top:35px;
+
+    height:120px;
+
+    display:flex;
+
+    gap:4px;
+
+    align-items:end;
+
+    position:relative;
+}
+
+.timeline::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+    right:0;
+
+    bottom:-12px;
+
+    height:2px;
+
+    background:#222;
+}
+
+.clip{
+
+    border-radius:5px 5px 2px 2px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #8b5cf6,
+            #2563eb
+        );
+
+    position:relative;
+
+    animation:clip 2s ease-in-out infinite alternate;
+}
+
+.clip:nth-child(1){
+    width:17%;
+    height:70%;
+}
+
+.clip:nth-child(2){
+    width:25%;
+    height:100%;
+    animation-delay:.2s;
+}
+
+.clip:nth-child(3){
+    width:14%;
+    height:60%;
+    animation-delay:.4s;
+}
+
+.clip:nth-child(4){
+    width:28%;
+    height:85%;
+    animation-delay:.6s;
+
+    background:
+        linear-gradient(
+            180deg,
+            #22d3ee,
+            #2563eb
+        );
+}
+
+.clip:nth-child(5){
+    width:16%;
+    height:70%;
+    animation-delay:.8s;
+}
+
+
+/* COLOR GRADING */
+
+.color-demo{
+
+    margin-top:30px;
+
+    height:140px;
+
+    border-radius:15px;
+
+    position:relative;
+
+    overflow:hidden;
+
+    background:
+        linear-gradient(
+            120deg,
+            #111827,
+            #7c3aed,
+            #ec4899,
+            #06b6d4
+        );
+
+    background-size:300%;
+
+    animation:
+        colorMove 8s linear infinite;
+}
+
+.color-demo::before{
+
+    content:"CINEMATIC";
+
+    position:absolute;
+
+    inset:0;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-family:"Space Grotesk";
+
+    font-size:28px;
+
+    font-weight:800;
+
+    letter-spacing:5px;
+
+    background:rgba(0,0,0,.2);
+}
+
+
+/* =========================================================
+   PORTFOLIO
+========================================================= */
+
+.portfolio{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(12,1fr);
+
+    gap:18px;
+}
+
+.project{
+
+    height:360px;
+
+    position:relative;
+
+    overflow:hidden;
+
+    border-radius:25px;
+
+    border:1px solid var(--border);
+
+    grid-column:span 6;
+
+    cursor:pointer;
+}
+
+.project:nth-child(3){
+
+    grid-column:span 5;
+}
+
+.project:nth-child(4){
+
+    grid-column:span 7;
+}
+
+.project-bg{
+
+    position:absolute;
+
+    inset:0;
+
+    transition:
+        transform .8s,
+        filter .8s;
+
+    background-size:cover;
+
+    background-position:center;
+}
+
+.project:nth-child(1) .project-bg{
+
+    background:
+        radial-gradient(
+            circle at 30% 30%,
+            #a78bfa,
+            transparent 25%
+        ),
+        linear-gradient(
+            135deg,
+            #080814,
+            #4c1d95,
+            #111827
+        );
+}
+
+.project:nth-child(2) .project-bg{
+
+    background:
+        radial-gradient(
+            circle at 70% 30%,
+            #22d3ee,
+            transparent 25%
+        ),
+        linear-gradient(
+            135deg,
+            #06141a,
+            #155e75,
+            #0f172a
+        );
+}
+
+.project:nth-child(3) .project-bg{
+
+    background:
+        radial-gradient(
+            circle at 50% 50%,
+            #ec4899,
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #1f0715,
+            #701a75
+        );
+}
+
+.project:nth-child(4) .project-bg{
+
+    background:
+        radial-gradient(
+            circle at 30% 30%,
+            #f59e0b,
+            transparent 25%
+        ),
+        linear-gradient(
+            135deg,
+            #1c1005,
+            #78350f
+        );
+}
+
+.project:hover .project-bg{
+
+    transform:scale(1.12);
+
+    filter:saturate(1.3);
+}
+
+.project-overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    padding:28px;
+
+    display:flex;
+
+    align-items:end;
+
+    background:
+        linear-gradient(
+            transparent 30%,
+            rgba(0,0,0,.9)
+        );
+}
+
+.project-tag{
+
+    display:inline-block;
+
+    padding:6px 9px;
+
+    border:1px solid rgba(255,255,255,.15);
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(10px);
+
+    border-radius:6px;
+
+    color:#bbb;
+
+    font-size:9px;
+
+    text-transform:uppercase;
+
+    letter-spacing:1px;
+
+    margin-bottom:10px;
+}
+
+.project h3{
+
+    font-family:"Space Grotesk";
+
+    font-size:27px;
+}
+
+.project p{
+
+    color:#999;
+
+    font-size:12px;
+
+    margin-top:7px;
+}
+
+.project-arrow{
+
+    position:absolute;
+
+    right:25px;
+    top:25px;
+
+    width:42px;
+    height:42px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    background:rgba(255,255,255,.08);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    transition:.3s;
+}
+
+.project:hover .project-arrow{
+
+    background:#fff;
+
+    color:#000;
+
+    transform:rotate(45deg);
+}
+
+
+/* =========================================================
+   STATS
+========================================================= */
+
+.stats{
+
+    margin-top:80px;
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    border:1px solid var(--border);
+
+    border-radius:20px;
+
+    overflow:hidden;
+}
+
+.stat{
+
+    padding:35px;
+
+    text-align:center;
+
+    border-right:1px solid var(--border);
+}
+
+.stat:last-child{
+
+    border-right:0;
+}
+
+.stat-number{
+
+    font-family:"Space Grotesk";
+
+    font-size:38px;
+
+    font-weight:700;
+
+    background:var(--gradient);
+
+    -webkit-background-clip:text;
+
+    color:transparent;
+}
+
+.stat p{
+
+    color:#666;
+
+    font-size:11px;
+
+    margin-top:5px;
+}
+
+
+/* =========================================================
+   TESTIMONIAL STYLE
+========================================================= */
+
+.quote{
+
+    max-width:900px;
+
+    margin:auto;
+
+    text-align:center;
+
+    padding:80px 30px;
+
+    border-radius:30px;
+
+    border:1px solid var(--border);
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(139,92,246,.1),
+            transparent 60%
+        );
+}
+
+.quote-mark{
+
+    color:#8b5cf6;
+
+    font-size:60px;
+
+    font-family:Georgia;
+
+    line-height:.5;
+}
+
+.quote h2{
+
+    font-family:"Space Grotesk";
+
+    font-size:
+        clamp(28px,4vw,48px);
+
+    line-height:1.2;
+
+    letter-spacing:-2px;
+
+    margin:25px 0;
+}
+
+.quote p{
+
+    color:#777;
+
+    font-size:12px;
+}
+
+
+/* =========================================================
+   CONTACT
+========================================================= */
+
+.contact-box{
+
+    position:relative;
+
+    overflow:hidden;
+
+    text-align:center;
+
+    padding:110px 30px;
+
+    border-radius:35px;
+
+    border:1px solid rgba(139,92,246,.2);
+
+    background:
+        radial-gradient(
+            circle at 50% 50%,
+            rgba(139,92,246,.16),
+            transparent 60%
+        );
+}
+
+.contact-box::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:400px;
+    height:400px;
+
+    left:50%;
+    top:50%;
+
+    transform:translate(-50%,-50%);
+
+    border:1px solid rgba(255,255,255,.04);
+
+    border-radius:50%;
+
+    box-shadow:
+        0 0 0 70px rgba(255,255,255,.01),
+        0 0 0 140px rgba(255,255,255,.01);
+}
+
+.contact-box>*{
+
+    position:relative;
+    z-index:2;
+}
+
+.contact-box h2{
+
+    font-family:"Space Grotesk";
+
+    font-size:
+        clamp(45px,7vw,82px);
+
+    letter-spacing:-5px;
+
+    line-height:.95;
+}
+
+.contact-box p{
+
+    max-width:600px;
+
+    margin:22px auto 35px;
+
+    color:#777;
+
+    line-height:1.8;
+
+    font-size:14px;
+}
+
+.contact-buttons{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:12px;
+
+    flex-wrap:wrap;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer{
+
+    padding:35px 7%;
+
+    border-top:1px solid var(--border);
+
+    color:#555;
+
+    font-size:11px;
+
+    text-align:center;
+}
+
+.footer-name{
+
+    color:#aaa;
+}
+
+
+/* =========================================================
+   SCROLL REVEAL
+========================================================= */
+
+.reveal{
+
+    opacity:0;
+
+    transform:
+        translateY(45px);
+
+    transition:
+        opacity .9s ease,
+        transform .9s ease;
+}
+
+.reveal.show{
+
+    opacity:1;
+
+    transform:
+        translateY(0);
+}
+
+
+/* =========================================================
+   PARTICLES
+========================================================= */
+
+.particle{
+
+    position:fixed;
+
+    bottom:-10px;
+
+    width:2px;
+    height:2px;
+
+    background:#a78bfa;
+
+    border-radius:50%;
+
+    opacity:.35;
+
+    z-index:-2;
+
+    pointer-events:none;
+
+    animation:
+        particleUp linear forwards;
+}
+
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes loader{
+
+    from{
+        transform:translateX(-100%);
+    }
+
+    to{
+        transform:translateX(300%);
+    }
+}
+
+@keyframes float{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-9px);
+    }
+}
+
+@keyframes gradient{
+
+    0%{
+        background-position:0%;
+    }
+
+    100%{
+        background-position:300%;
+    }
+}
+
+@keyframes marquee{
+
+    to{
+        transform:translateX(-50%);
+    }
+}
+
+@keyframes spin{
+
+    to{
+        transform:
+            translate(-50%,-50%)
+            rotate(360deg);
+    }
+}
+
+@keyframes clip{
+
+    from{
+        opacity:.5;
+        transform:scaleY(.75);
+    }
+
+    to{
+        opacity:1;
+        transform:scaleY(1);
+    }
+}
+
+@keyframes colorMove{
+
+    0%{
+        background-position:0%;
+    }
+
+    100%{
+        background-position:300%;
+    }
+}
+
+@keyframes particleUp{
+
+    from{
+        transform:
+            translateY(0)
+            translateX(0);
+    }
+
+    to{
+        transform:
+            translateY(-110vh)
+            translateX(80px);
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:950px){
+
+    .nav-links,
+    .nav-cta{
+        display:none;
+    }
+
+    .menu{
+        display:block;
+    }
+
+    .hero-container{
+
+        grid-template-columns:1fr;
+
+        gap:50px;
+    }
+
+    .hero-visual{
+
+        height:500px;
+    }
+
+    .about-grid{
+
+        grid-template-columns:1fr;
+
+        gap:50px;
+    }
+
+    .services{
+
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .stats{
+
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .stat{
+
+        border-bottom:1px solid var(--border);
+    }
+
+    .stat:nth-child(2){
+
+        border-right:0;
+    }
+
+    .portfolio{
+
+        grid-template-columns:1fr;
+    }
+
+    .project,
+    .project:nth-child(3),
+    .project:nth-child(4){
+
+        grid-column:span 1;
+
+        height:330px;
+    }
+}
+
+
+@media(max-width:600px){
+
+    .cursor-dot,
+    .cursor-ring{
+
+        display:none;
+    }
+
+    section{
+
+        padding:
+            90px 6%;
+    }
+
+    .hero{
+
+        padding:
+            140px 6% 80px;
+    }
+
+    .hero h1{
+
+        font-size:
+            clamp(48px,14vw,70px);
+
+        letter-spacing:-4px;
+    }
+
+    .hero-visual{
+
+        height:420px;
+    }
+
+    .floating-card.one{
+
+        left:10px;
+    }
+
+    .floating-card.two{
+
+        right:10px;
+    }
+
+    .services{
+
+        grid-template-columns:1fr;
+    }
+
+    .showcase{
+
+        grid-template-columns:1fr;
+    }
+
+    .stats{
+
+        grid-template-columns:1fr 1fr;
+    }
+
+    .stat{
+
+        padding:25px 10px;
+    }
+
+    .stat-number{
+
+        font-size:30px;
+    }
+
+    .about-visual{
+
+        height:400px;
+    }
+
+    .about-list{
+
+        grid-template-columns:1fr;
+    }
+
+    .section-header h2{
+
+        letter-spacing:-3px;
+    }
+
+    .contact-box{
+
+        padding:80px 20px;
+    }
+
+    .contact-box h2{
+
+        letter-spacing:-4px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="noise"></div>
+
+<div class="grid-background"></div>
+
+<div class="cursor-dot" style="left: 703px; top: 0px;"></div>
+<div class="cursor-ring" style="left: 714.228px; top: 7.1503px; width: 38px; height: 38px; background: transparent;"></div>
+
+
+<!-- =====================================================
+     LOADER
+===================================================== -->
+
+<div class="loader hide">
+
+    <div class="loader-inner">
+
+        <div class="loader-logo">
+            JK.
+        </div>
+
+        <div class="loader-line"></div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar">
+
+    <a href="https://030605.oneapp.dev/#home" class="logo">
+        JOHN <span>KARL.</span>
+    </a>
+
+    <ul class="nav-links">
+
+        <li>
+            <a href="https://030605.oneapp.dev/#about">About</a>
+        </li>
+
+        <li>
+            <a href="https://030605.oneapp.dev/#portfolio">Portfolio</a>
+        </li>
+
+        <li>
+            <a href="https://030605.oneapp.dev/#background">Background</a>
+        </li>
+
+        <li>
+            <a href="https://030605.oneapp.dev/#contact">Let's Talk</a>
+        </li>
+
+    </ul>
+
+    <a href="https://030605.oneapp.dev/#contact" class="nav-cta">
+        Start a Project →
+    </a>
+
+    <button class="menu" id="menu">
+        ☰
+    </button>
+
+</nav>
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero" id="home">
+
+<div class="hero-container">
+
+<div class="reveal show">
+
+    <div class="availability">
+
+        <span class="availability-dot"></span>
+
+        AVAILABLE FOR PROJECTS
+
+    </div>
+
+    <h1>
+
+        I EDIT
+        <span class="gradient-text">
+            STORIES.
+        </span>
+
+        NOT JUST
+        <span class="gradient-text">
+            VIDEOS.
+        </span>
+
+    </h1>
+
+    <p class="hero-description">
+
+        I'm John Karl Paglumotan — a video editor creating
+        cinematic, energetic and engaging content through
+        creative editing, motion, sound and visual storytelling.
+
+    </p>
+
+    <div class="hero-actions">
+
+        <a href="https://030605.oneapp.dev/#portfolio" class="button button-primary" style="">
+            Explore My Work
+            <span>↗</span>
+        </a>
+
+        <a href="https://030605.oneapp.dev/#contact" class="button button-outline">
+            Let's Talk
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- HERO VIDEO -->
+
+<div class="hero-visual reveal show">
+
+    <div class="floating-card one">
+
+        <div class="floating-label">
+            Editing
+        </div>
+
+        <div class="floating-value">
+            Creative ✦
+        </div>
+
+    </div>
+
+    <div class="floating-card two">
+
+        <div class="floating-label">
+            Quality
+        </div>
+
+        <div class="floating-value">
+            4K / Cinematic
+        </div>
+
+    </div>
+
+
+    <div class="video-window">
+
+        <div class="video-top">
+
+            <div>
+                JOHN_KARL_EDIT.mov
+            </div>
+
+            <div class="video-status">
+                <span></span>
+                PLAYING
+            </div>
+
+        </div>
+
+
+        <!--
+            Replace this sample video with your own video.
+
+            Example:
+
+            <video src="my-video.mp4"></video>
+        -->
+
+        <video id="heroVideo" autoplay="" muted="" loop="" playsinline="">
+
+            <source src="https://cdn.coverr.co/videos/coverr-a-man-editing-a-video-1577/1080p.mp4" type="video/mp4">
+
+        </video>
+
+
+        <div class="video-center" id="videoButton">
+            ▶
+        </div>
+
+
+        <div class="video-bottom">
+
+            <small>
+                FEATURED EDIT
+            </small>
+
+            <h3>
+                Visual Storytelling
+            </h3>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     MARQUEE
+===================================================== -->
+
+<div class="marquee">
+
+<div class="marquee-track">
+
+    <div class="marquee-item">
+        VIDEO EDITING <b>✦</b>
+    </div>
+
+    <div class="marquee-item">
+        COLOR GRADING <b>✦</b>
+    </div>
+
+    <div class="marquee-item">
+        MOTION GRAPHICS <b>✦</b>
+    </div>
+
+    <div class="marquee-item">
+        SOUND DESIGN <b>✦</b>
+    </div>
+
+    <div class="marquee-item">
+        STORYTELLING <b>✦</b>
+    </div>
+
+    <div class="marquee-item">
+        VIDEO EDITING <b>✦</b>
+    </div>
+
+    <div class="marquee-item">
+        COLOR GRADING <b>✦</b>
+    </div>
+
+    <div class="marquee-item">
+        MOTION GRAPHICS <b>✦</b>
+    </div>
+
+</div>
+
+</div>
+
+
+<!-- =====================================================
+     ABOUT
+===================================================== -->
+
+<section id="about">
+
+<div class="container">
+
+<div class="section-header reveal">
+
+    <div class="eyebrow">
+        01 — About
+    </div>
+
+    <h2>
+        Turning raw footage
+        into something people
+        remember.
+    </h2>
+
+    <p>
+        Editing isn't just cutting clips together.
+        It's about rhythm, emotion, attention and story.
+    </p>
+
+</div>
+
+
+<div class="about-grid">
+
+<div class="about-visual reveal">
+
+    <div class="about-orbit"></div>
+
+</div>
+
+
+<div class="about-content reveal">
+
+    <h3>
+        Hi, I'm John Karl.
+    </h3>
+
+    <p>
+
+        I’m passionate about video editing and visual
+        storytelling. My goal is simple: take an ordinary
+        piece of footage and turn it into something that
+        feels intentional, exciting and memorable.
+
+    </p>
+
+    <p>
+
+        I focus on pacing, transitions, color, typography,
+        sound design and visual effects to create content
+        that doesn't just look good — it keeps people watching.
+
+    </p>
+
+
+    <div class="about-list">
+
+        <div>
+            <span>✦</span>
+            Video Editing
+        </div>
+
+        <div>
+            <span>✦</span>
+            Color Grading
+        </div>
+
+        <div>
+            <span>✦</span>
+            Motion Graphics
+        </div>
+
+        <div>
+            <span>✦</span>
+            Text Animation
+        </div>
+
+        <div>
+            <span>✦</span>
+            Sound Design
+        </div>
+
+        <div>
+            <span>✦</span>
+            Social Content
+        </div>
+
+    </div>
+
+
+    <a href="https://030605.oneapp.dev/#contact" class="button button-primary">
+        Work With Me →
+    </a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     SERVICES
+===================================================== -->
+
+<section id="background">
+
+<div class="container">
+
+<div class="section-header reveal">
+
+    <div class="eyebrow">
+        02 — Background
+    </div>
+
+    <h2>
+        Every detail has
+        a purpose.
+    </h2>
+
+    <p>
+        From the first cut to the final sound effect,
+        every element is designed to make the viewer
+        stay engaged.
+    </p>
+
+</div>
+
+
+<div class="services">
+
+
+<div class="service reveal">
+
+    <div class="service-number">
+        01
+    </div>
+
+    <div class="service-icon">
+        ✂️
+    </div>
+
+    <h3>
+        Video Editing
+    </h3>
+
+    <p>
+        Clean cuts, professional pacing and seamless
+        storytelling that turns raw footage into a
+        polished final video.
+    </p>
+
+</div>
+
+
+<div class="service reveal">
+
+    <div class="service-number">
+        02
+    </div>
+
+    <div class="service-icon">
+        🎨
+    </div>
+
+    <h3>
+        Color Grading
+    </h3>
+
+    <p>
+        Cinematic color correction and grading to
+        create mood, atmosphere and visual identity.
+    </p>
+
+</div>
+
+
+<div class="service reveal">
+
+    <div class="service-number">
+        03
+    </div>
+
+    <div class="service-icon">
+        🔤
+    </div>
+
+    <h3>
+        Text Animation
+    </h3>
+
+    <p>
+        Dynamic captions, typography and kinetic
+        text that make important information impossible
+        to miss.
+    </p>
+
+</div>
+
+
+<div class="service reveal">
+
+    <div class="service-number">
+        04
+    </div>
+
+    <div class="service-icon">
+        ⚡
+    </div>
+
+    <h3>
+        Transitions
+    </h3>
+
+    <p>
+        Creative transitions and motion techniques
+        that connect scenes while maintaining energy.
+    </p>
+
+</div>
+
+
+<div class="service reveal">
+
+    <div class="service-number">
+        05
+    </div>
+
+    <div class="service-icon">
+        🎙️
+    </div>
+
+    <h3>
+        Speech &amp; Sound
+    </h3>
+
+    <p>
+        Voice cleanup, music synchronization, sound
+        effects and audio balancing for a stronger experience.
+    </p>
+
+</div>
+
+
+<div class="service reveal">
+
+    <div class="service-number">
+        06
+    </div>
+
+    <div class="service-icon">
+        📈
+    </div>
+
+    <h3>
+        Engagement
+    </h3>
+
+    <p>
+        Hooks, zooms, movement, pacing and visual
+        storytelling techniques designed to hold attention.
+    </p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     EDITING SHOWCASE
+===================================================== -->
+
+<section>
+
+<div class="container">
+
+<div class="section-header reveal">
+
+    <div class="eyebrow">
+        03 — Editing Process
+    </div>
+
+    <h2>
+        See the edit
+        come alive.
+    </h2>
+
+</div>
+
+
+<div class="showcase">
+
+
+<div class="showcase-card reveal">
+
+    <h3>
+        🎞 Timeline &amp; Pacing
+    </h3>
+
+    <p>
+        Every cut matters. Clips are arranged to create
+        rhythm and keep the viewer moving through the story.
+    </p>
+
+
+    <div class="timeline">
+
+        <div class="clip"></div>
+        <div class="clip"></div>
+        <div class="clip"></div>
+        <div class="clip"></div>
+        <div class="clip"></div>
+
+    </div>
+
+</div>
+
+
+<div class="showcase-card reveal">
+
+    <h3>
+        🎨 Color &amp; Atmosphere
+    </h3>
+
+    <p>
+        Color transforms the feeling of a scene.
+        From dark cinematic looks to bright energetic visuals.
+    </p>
+
+    <div class="color-demo"></div>
+
+</div>
+
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     PORTFOLIO
+===================================================== -->
+
+<section id="portfolio">
+
+<div class="container">
+
+<div class="section-header reveal">
+
+    <div class="eyebrow">
+        04 — Portfolio
+    </div>
+
+    <h2>
+        Selected work.
+    </h2>
+
+    <p>
+        A collection of different editing styles and
+        creative directions.
+    </p>
+
+</div>
+
+
+<div class="portfolio">
+
+
+<div class="project reveal">
+
+    <div class="project-bg"></div>
+
+    <div class="project-arrow">
+        ↗
+    </div>
+
+    <div class="project-overlay">
+
+        <div>
+
+            <div class="project-tag">
+                Cinematic
+            </div>
+
+            <h3>
+                Cinematic Story
+            </h3>
+
+            <p>
+                Color • Sound • Storytelling
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="project reveal">
+
+    <div class="project-bg"></div>
+
+    <div class="project-arrow">
+        ↗
+    </div>
+
+    <div class="project-overlay">
+
+        <div>
+
+            <div class="project-tag">
+                Social Media
+            </div>
+
+            <h3>
+                Short Form
+            </h3>
+
+            <p>
+                Fast cuts • Captions • Hooks
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="project reveal">
+
+    <div class="project-bg"></div>
+
+    <div class="project-arrow">
+        ↗
+    </div>
+
+    <div class="project-overlay">
+
+        <div>
+
+            <div class="project-tag">
+                Motion
+            </div>
+
+            <h3>
+                Motion Graphics
+            </h3>
+
+            <p>
+                Typography • Animation • Effects
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="project reveal">
+
+    <div class="project-bg"></div>
+
+    <div class="project-arrow">
+        ↗
+    </div>
+
+    <div class="project-overlay">
+
+        <div>
+
+            <div class="project-tag">
+                Storytelling
+            </div>
+
+            <h3>
+                Emotional Edit
+            </h3>
+
+            <p>
+                Music • Pacing • Narrative
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</div>
+
+
+<!-- STATS -->
+
+<div class="stats reveal">
+
+<div class="stat">
+
+    <div class="stat-number">
+        4K
+    </div>
+
+    <p>
+        Quality Mindset
+    </p>
+
+</div>
+
+<div class="stat">
+
+    <div class="stat-number">
+        ∞
+    </div>
+
+    <p>
+        Creative Possibilities
+    </p>
+
+</div>
+
+<div class="stat">
+
+    <div class="stat-number">
+        24/7
+    </div>
+
+    <p>
+        Ideas Moving
+    </p>
+
+</div>
+
+<div class="stat">
+
+    <div class="stat-number">
+        100%
+    </div>
+
+    <p>
+        Creative Focus
+    </p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     QUOTE
+===================================================== -->
+
+<section>
+
+<div class="container">
+
+<div class="quote reveal">
+
+    <div class="quote-mark">
+        “
+    </div>
+
+    <h2>
+        Good editing makes you watch.
+        Great editing makes you forget
+        you're watching.
+    </h2>
+
+    <p>
+        — JOHN KARL PAGLUMOTAN
+    </p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     CONTACT
+===================================================== -->
+
+<section id="contact">
+
+<div class="container">
+
+<div class="contact-box reveal">
+
+    <div class="eyebrow">
+        05 — Let's Talk
+    </div>
+
+    <h2>
+        Let's make
+        something
+        <span class="gradient-text">
+            unforgettable.
+        </span>
+    </h2>
+
+    <p>
+
+        Have a video project, content idea or creative
+        concept? Send me a message and let's talk about it.
+
+    </p>
+
+
+    <div class="contact-buttons">
+
+        <!-- FACEBOOK -->
+
+        <a href="https://www.facebook.com/john.karl.paglomutan.2024" target="_blank" rel="noopener noreferrer" class="button button-primary">
+            Facebook
+            <span>↗</span>
+        </a>
+
+
+        <!-- EMAIL -->
+
+        <a href="mailto:johnkarlpaglumotan94@gmail.com?subject=Video%20Editing%20Project&amp;body=Hello%20John%20Karl,%0A%0AI%20would%20like%20to%20talk%20about%20a%20video%20editing%20project.%0A%0AProject%20details:" class="button button-outline">
+            Email Me
+            <span>✉</span>
+        </a>
+
+    </div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    © 2026
+    <span class="footer-name">
+        John Karl Paglumotan
+    </span>
+
+    — Video Editor &amp; Visual Storyteller.
+
+</footer>
+
+
+<script>
+
+/* =========================================================
+   PAGE LOADER
+========================================================= */
+
+window.addEventListener("load",()=>{
+
+    setTimeout(()=>{
+
+        document
+            .querySelector(".loader")
+            .classList.add("hide");
+
+    },800);
+
+});
+
+
+/* =========================================================
+   CURSOR
+========================================================= */
+
+const dot =
+    document.querySelector(".cursor-dot");
+
+const ring =
+    document.querySelector(".cursor-ring");
+
+let mouseX=0;
+let mouseY=0;
+
+let ringX=0;
+let ringY=0;
+
+document.addEventListener("mousemove",(e)=>{
+
+    mouseX=e.clientX;
+    mouseY=e.clientY;
+
+    dot.style.left=mouseX+"px";
+    dot.style.top=mouseY+"px";
+
+});
+
+
+function animateCursor(){
+
+    ringX += (mouseX-ringX)*.12;
+    ringY += (mouseY-ringY)*.12;
+
+    ring.style.left=ringX+"px";
+    ring.style.top=ringY+"px";
+
+    requestAnimationFrame(animateCursor);
+}
+
+animateCursor();
+
+
+/* Cursor hover */
+
+document
+.querySelectorAll("a,button,.project,.service")
+.forEach(el=>{
+
+    el.addEventListener("mouseenter",()=>{
+
+        ring.style.width="60px";
+        ring.style.height="60px";
+        ring.style.background=
+            "rgba(139,92,246,.08)";
+
+    });
+
+    el.addEventListener("mouseleave",()=>{
+
+        ring.style.width="38px";
+        ring.style.height="38px";
+        ring.style.background="transparent";
+
+    });
+
+});
+
+
+/* =========================================================
+   SCROLL REVEAL
+========================================================= */
+
+const revealElements =
+    document.querySelectorAll(".reveal");
+
+const observer =
+    new IntersectionObserver(
+        entries=>{
+
+            entries.forEach(entry=>{
+
+                if(entry.isIntersecting){
+
+                    entry.target.classList.add("show");
+
+                }
+
+            });
+
+        },
+        {
+            threshold:.12
+        }
+    );
+
+
+revealElements.forEach(el=>{
+
+    observer.observe(el);
+
+});
+
+
+/* =========================================================
+   VIDEO
+========================================================= */
+
+const video =
+    document.getElementById("heroVideo");
+
+const videoButton =
+    document.getElementById("videoButton");
+
+videoButton.addEventListener("click",()=>{
+
+    if(video.paused){
+
+        video.play();
+
+        videoButton.innerHTML="❚❚";
+
+    }else{
+
+        video.pause();
+
+        videoButton.innerHTML="▶";
+
+    }
+
+});
+
+
+/* =========================================================
+   PARTICLES
+========================================================= */
+
+function createParticle(){
+
+    const particle =
+        document.createElement("div");
+
+    particle.className="particle";
+
+    particle.style.left =
+        Math.random()*100+"vw";
+
+    particle.style.animationDuration =
+        (8+Math.random()*12)+"s";
+
+    particle.style.opacity =
+        Math.random()*.5;
+
+    document.body.appendChild(particle);
+
+    setTimeout(()=>{
+
+        particle.remove();
+
+    },20000);
+
+}
+
+
+for(let i=0;i<30;i++){
+
+    createParticle();
+
+}
+
+setInterval(createParticle,800);
+
+
+/* =========================================================
+   PARALLAX HERO
+========================================================= */
+
+window.addEventListener("scroll",()=>{
+
+    const scroll =
+        window.scrollY;
+
+    const visual =
+        document.querySelector(".hero-visual");
+
+    if(visual && scroll<700){
+
+        visual.style.transform =
+            `translateY(${scroll*.08}px)`;
+
+    }
+
+});
+
+
+/* =========================================================
+   MAGNETIC BUTTONS
+========================================================= */
+
+document
+.querySelectorAll(".button")
+.forEach(button=>{
+
+    button.addEventListener("mousemove",(e)=>{
+
+        const rect =
+            button.getBoundingClientRect();
+
+        const x =
+            e.clientX -
+            rect.left -
+            rect.width/2;
+
+        const y =
+            e.clientY -
+            rect.top -
+            rect.height/2;
+
+        button.style.transform =
+            `translate(${x*.12}px,${y*.12}px)`;
+
+    });
+
+    button.addEventListener("mouseleave",()=>{
+
+        button.style.transform="";
+
+    });
+
+});
+
+
+/* =========================================================
+   MOBILE MENU
+========================================================= */
+
+const menu =
+    document.getElementById("menu");
+
+const navLinks =
+    document.querySelector(".nav-links");
+
+menu.addEventListener("click",()=>{
+
+    if(navLinks.style.display==="flex"){
+
+        navLinks.style.display="none";
+
+    }else{
+
+        navLinks.style.display="flex";
+
+        navLinks.style.position="absolute";
+
+        navLinks.style.top="65px";
+
+        navLinks.style.left="0";
+
+        navLinks.style.right="0";
+
+        navLinks.style.padding="25px";
+
+        navLinks.style.flexDirection="column";
+
+        navLinks.style.background="#0b0b10";
+
+        navLinks.style.border="1px solid #222";
+
+        navLinks.style.borderRadius="15px";
+
+    }
+
+});
+
+
+/* =========================================================
+   NAV ACTIVE SECTION
+========================================================= */
+
+const sections =
+    document.querySelectorAll("section");
+
+const links =
+    document.querySelectorAll(".nav-links a");
+
+window.addEventListener("scroll",()=>{
+
+    let current="";
+
+    sections.forEach(section=>{
+
+        const top =
+            section.offsetTop-200;
+
+        if(window.scrollY>=top){
+
+            current=
+                section.getAttribute("id");
+
+        }
+
+    });
+
+    links.forEach(link=>{
+
+        link.style.color="#888";
+
+        if(
+            link.getAttribute("href")
+            ==="#"+current
+        ){
+
+            link.style.color="#fff";
+
+        }
+
+    });
+
+});
+
+
+</script>
+
+<script type="module" src="./John Karl Paglumotan — Video Editor_files/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;e3c1c9af36de41759418005494a48906&quot;,&quot;r&quot;:1}" crossorigin="anonymous"></script>
+
+<span id="PING_CONTENT_PUSH_NOTIFICATION" style="display: none;"></span><div class="particle" style="left: 76.8582vw; animation-duration: 11.558s; opacity: 0.305127;"></div><div class="particle" style="left: 74.5896vw; animation-duration: 12.3776s; opacity: 0.149768;"></div><div class="particle" style="left: 78.7761vw; animation-duration: 9.78339s; opacity: 0.0786327;"></div><div class="particle" style="left: 7.05853vw; animation-duration: 10.1802s; opacity: 0.355105;"></div><div class="particle" style="left: 52.5083vw; animation-duration: 19.9913s; opacity: 0.0195011;"></div><div class="particle" style="left: 18.7954vw; animation-duration: 19.7939s; opacity: 0.347424;"></div><div class="particle" style="left: 58.4656vw; animation-duration: 17.5029s; opacity: 0.421568;"></div><div class="particle" style="left: 74.0879vw; animation-duration: 19.6048s; opacity: 0.295869;"></div><div class="particle" style="left: 30.7926vw; animation-duration: 16.379s; opacity: 0.144536;"></div><div class="particle" style="left: 47.2227vw; animation-duration: 11.5744s; opacity: 0.264392;"></div><div class="particle" style="left: 46.2249vw; animation-duration: 10.2379s; opacity: 0.0241501;"></div><div class="particle" style="left: 53.1897vw; animation-duration: 10.402s; opacity: 0.409522;"></div></body></html>
